@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MIRAGE</title>
+<link rel="icon" type="image/svg+xml" href="mirage_icon.svg">
+<style>
+ body{margin:0;min-height:100vh;background:#0B1230;color:#E6E9F2;
+      font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;
+      display:flex;flex-direction:column;align-items:center}
+ .wrap{width:min(760px,92vw);padding:56px 0 40px}
+ .logo{display:block;width:min(520px,86vw);margin:0 auto 40px}
+ form{display:flex;flex-direction:column;gap:12px;width:min(320px,86vw);margin:0 auto}
+ input{background:#131B3F;border:1px solid #2A3566;color:#E6E9F2;border-radius:8px;
+       padding:12px 14px;font-size:16px;font-family:inherit}
+ input:focus{outline:none;border-color:#F7801E}
+ button{background:linear-gradient(#FDB833,#F7801E);color:#1A1020;border:0;border-radius:8px;
+        padding:12px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+ #err{color:#F27A5E;min-height:1.2em;text-align:center;font-size:14px}
+ .lead{font-size:22px;font-weight:600;margin:0 0 6px}
+ p{line-height:1.5;color:#C9CEDC}
+ table{width:100%;border-collapse:collapse;margin-top:24px}
+ th{text-align:left;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8C94B0;
+    border-bottom:1px solid #2A3566;padding:10px 8px}
+ td{padding:12px 8px;border-bottom:1px solid #1B2450;white-space:nowrap}
+ td:nth-child(2){white-space:normal}
+ td.f{font-weight:700;color:#FDB833}
+ a.dl{display:inline-block;padding:6px 14px;border-radius:6px;background:#F7801E;color:#1A1020;
+      font-weight:700;text-decoration:none}
+ a.dl:hover{background:#FDB833}
+ .dl.off{display:inline-block;padding:6px 14px;border-radius:6px;background:#2A3566;color:#8C94B0}
+</style></head>
+<body><div class="wrap">
+<img class="logo" src="mirage_lockup.svg" alt="MIRAGE">
+<div id="app">
+ <form id="login">
+  <input id="u" placeholder="Nickname" autocomplete="username" required>
+  <input id="p" type="password" placeholder="Password" autocomplete="current-password" required>
+  <button type="submit">Enter</button>
+  <div id="err"></div>
+ </form>
+</div></div>
+<script>
+const ENC = {"salt": "HjWJ3FMyMBGSHi+tsVgmpw==", "iv": "/SNSqPauRqypiLvb", "ct": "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", "iter": 600000};
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function unlock(u, p) {
+  const km = await crypto.subtle.importKey("raw",
+      new TextEncoder().encode(u.trim().toLowerCase() + ":" + p), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey(
+      {name: "PBKDF2", salt: b64(ENC.salt), iterations: ENC.iter, hash: "SHA-256"},
+      km, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({name: "AES-GCM", iv: b64(ENC.iv)}, key, b64(ENC.ct));
+  return new TextDecoder().decode(pt);
+}
+async function tryOpen(u, p, quiet) {
+  try {
+    document.getElementById("app").innerHTML = await unlock(u, p);
+    sessionStorage.setItem("mirage", JSON.stringify([u, p]));
+  } catch (e) {
+    sessionStorage.removeItem("mirage");
+    if (!quiet) document.getElementById("err").textContent = "Wrong nickname or password.";
+  }
+}
+document.getElementById("login").addEventListener("submit", e => {
+  e.preventDefault();
+  document.getElementById("err").textContent = "";
+  tryOpen(document.getElementById("u").value, document.getElementById("p").value, false);
+});
+const saved = sessionStorage.getItem("mirage");
+if (saved) { const [u, p] = JSON.parse(saved); tryOpen(u, p, true); }
+</script>
+</body></html>
